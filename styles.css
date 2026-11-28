@@ -1,0 +1,114 @@
+:root{
+  --ink:#1d2433; --muted:#5b6474; --line:#e2e6ee; --bg:#f7f8fb; --card:#fff;
+  --accent:#6c3df5; --accent-dark:#5329c9; --good:#0d7a4a; --warn-bg:#fff7e6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+a{color:var(--accent)}
+h1{font-size:2rem;margin:.2em 0 .15em}
+h2{font-size:1.45rem;margin:0 0 .6em}
+h3{margin:.2em 0 .35em}
+
+.site-header{background:var(--ink);color:#fff}
+.header-inner{display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-weight:800;font-size:1.15rem}
+.header-tag{font-size:.85rem;color:#c9d2e4}
+
+.tool-section{padding:22px 16px 8px}
+.sub{color:var(--muted);max-width:720px;margin:.2em 0 18px}
+.tool-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+
+.controls{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.controls fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 14px;padding:10px 12px 12px}
+.controls legend{font-weight:700;font-size:.9rem;padding:0 6px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:.92rem;background:#fff}
+.seg label:has(input:checked){border-color:var(--accent);background:#f0eaff;font-weight:600}
+.seg input{accent-color:var(--accent)}
+.check{display:block;margin-top:10px;font-size:.92rem}
+.field{display:block;font-size:.92rem;margin:8px 0}
+.field input[type=number],.field select,.field textarea{width:100%;margin-top:4px;padding:8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.field.inline{display:flex;align-items:center;gap:8px;margin:0}
+.field.inline select{width:auto;margin:0;padding:5px 8px}
+.range-inputs{display:flex;align-items:center;gap:8px}
+.range-inputs input{flex:1}
+.hint{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.hint.error{color:#b3261e;font-weight:600}
+
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;width:100%;margin-top:8px}
+.btn:hover{border-color:#c4cbda}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-dark)}
+.btn.buy{background:var(--good);border-color:var(--good);color:#fff}
+.btn.buy:hover{filter:brightness(1.08)}
+
+.upsell{background:var(--warn-bg);border:1px solid #f0dfae;border-radius:10px;padding:12px 14px;margin-top:14px}
+.upsell h3{font-size:1rem}
+.upsell ul{margin:6px 0 10px;padding-left:18px;font-size:.92rem}
+.fineprint{font-size:.8rem;color:var(--muted);margin:8px 0 0;text-align:center}
+.unlocked-note{background:#e7f6ee;border:1px solid #b5e2c9;border-radius:10px;padding:12px 14px;margin-top:14px;font-size:.92rem}
+
+.preview-area{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;min-height:300px}
+.preview-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+#previewStatus{font-weight:700}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+
+/* ---- Bingo card ---- */
+.bingo-card{position:relative;border:2px solid var(--ink);border-radius:10px;padding:8px;background:#fff;overflow:hidden}
+.bingo-card .card-title{text-align:center;font-weight:800;letter-spacing:.35em;margin:2px 0 6px;font-size:.95rem}
+.bingo-card table{border-collapse:collapse;width:100%;table-layout:fixed}
+.bingo-card td{border:1px solid #b9c0cf;text-align:center;vertical-align:middle;height:44px;font-weight:700;font-size:1.05rem;padding:2px;word-break:break-word}
+.bingo-card td.word{font-size:.72rem;font-weight:600;line-height:1.15}
+.bingo-card td.free{background:var(--accent);color:#fff;font-size:.8rem;letter-spacing:.08em}
+.bingo-card .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.bingo-card .wm span{transform:rotate(-24deg);font-weight:800;font-size:1.05rem;color:rgba(108,61,245,.20);letter-spacing:.12em;white-space:nowrap;text-align:center}
+
+.section{padding:28px 16px}
+.steps li{margin-bottom:8px;max-width:760px}
+.pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.pack-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.pack-item p{color:var(--muted);margin:0;font-size:.94rem}
+.compare{border-collapse:collapse;width:100%;max-width:760px;background:#fff}
+.compare th,.compare td{border:1px solid var(--line);padding:9px 12px;text-align:left;font-size:.95rem}
+.compare thead th{background:#f0eaff}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;max-width:820px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin:8px 0 4px}
+
+.site-footer{background:var(--ink);color:#c9d2e4;padding:26px 0 34px;margin-top:20px}
+.site-footer a{color:#fff}
+.legal{font-size:.85rem;max-width:760px}
+.legal h3{color:#fff;margin-top:18px}
+
+/* ---- Print ---- */
+#printArea{display:none}
+@media print{
+  body>*:not(#printArea){display:none !important}
+  body{background:#fff}
+  #printArea{display:block}
+  .print-page{page-break-after:always}
+  .print-page:last-child{page-break-after:auto}
+  .print-grid{display:grid;gap:14px}
+  .print-grid.pp1{grid-template-columns:1fr}
+  .print-grid.pp2{grid-template-columns:1fr}
+  .print-grid.pp4{grid-template-columns:1fr 1fr}
+  #printArea .bingo-card{border-width:2px}
+  #printArea .bingo-card td{height:52px;font-size:1.15rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .bingo-card td.word{font-size:.8rem}
+  #printArea .bingo-card td.free{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #printArea .wm span{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .caller-sheet h2{font-size:1.3rem;margin-bottom:4px}
+  .caller-sheet p{color:#333}
+  .caller-list{columns:3;column-gap:28px;font-size:1rem;line-height:1.9}
+  .caller-list div{break-inside:avoid}
+}
+
+@media (max-width:820px){
+  .tool-grid{grid-template-columns:1fr}
+  h1{font-size:1.6rem}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .bingo-card td{height:36px;font-size:.95rem}
+  .header-tag{display:none}
+}

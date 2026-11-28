@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bingo Card Generator — Print Custom Bingo Cards, One-Time $4.90, No Subscription</title>
+<meta name="description" content="Free online bingo card generator. Create custom printable bingo cards with numbers or your own words. Event Pack: up to 100 unique cards + caller sheet for a one-time $4.90. No subscription, ever.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://bingocardpack.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bingo Card Pack">
+<meta property="og:title" content="Bingo Card Generator — One-Time $4.90, No Subscription">
+<meta property="og:description" content="Generate and print custom bingo cards in seconds. Up to 100 unique cards plus a caller sheet for one flat price. No monthly subscription.">
+<meta property="og:url" content="https://bingocardpack.com/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bingo Card Generator — One-Time $4.90, No Subscription">
+<meta name="twitter:description" content="Custom printable bingo cards with numbers or your own words. One-time price, no subscription trap.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎱</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Bingo Card Generator",
+  "url": "https://bingocardpack.com/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "4.90", "priceCurrency": "USD" },
+  "description": "Generate custom printable bingo cards with numbers or your own words. One-time Event Pack, no subscription."
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo">🎱 Bingo Card Pack</div>
+    <div class="header-tag">One-time price · No subscription</div>
+  </div>
+</header>
+
+<main>
+  <section class="tool-section wrap" id="generator">
+    <h1>Bingo Card Generator</h1>
+    <p class="sub">Make custom printable bingo cards in seconds — with classic numbers or your own words.
+    Free preview below. When you're ready, grab the Event Pack once and print your whole game.</p>
+
+    <div class="tool-grid">
+      <!-- Controls -->
+      <form class="controls" id="controls" autocomplete="off">
+        <fieldset>
+          <legend>1 · Card size</legend>
+          <div class="seg" role="radiogroup" aria-label="Card size">
+            <label><input type="radio" name="size" value="3"> 3 × 3</label>
+            <label><input type="radio" name="size" value="4"> 4 × 4</label>
+            <label><input type="radio" name="size" value="5" checked> 5 × 5</label>
+          </div>
+          <label class="check"><input type="checkbox" id="freeSpace" checked> FREE space in the center</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2 · What goes on the cards?</legend>
+          <div class="seg" role="radiogroup" aria-label="Content type">
+            <label><input type="radio" name="mode" value="numbers" checked> Numbers</label>
+            <label><input type="radio" name="mode" value="words"> Words</label>
+          </div>
+
+          <div id="numberOpts">
+            <label class="field">Number range
+              <span class="range-inputs">
+                <input type="number" id="rangeMin" value="1" min="1" max="999"> to
+                <input type="number" id="rangeMax" value="75" min="2" max="999">
+              </span>
+            </label>
+            <p class="hint">Classic bingo uses 1–75. On a 5 × 5 card, columns follow B (1–15), I (16–30), N (31–45), G (46–60), O (61–75) when the range is 1–75.</p>
+          </div>
+
+          <div id="wordOpts" hidden>
+            <label class="field">Pick a theme
+              <select id="themeSelect"></select>
+            </label>
+            <label class="field">…or paste your own words (one per line or comma separated)
+              <textarea id="customWords" rows="5" placeholder="apple, banana, cherry&#10;or one word per line"></textarea>
+            </label>
+            <p class="hint" id="wordCountHint"></p>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3 · How many cards?</legend>
+          <label class="field">Cards to generate
+            <input type="number" id="cardCount" value="4" min="1" max="100">
+          </label>
+          <p class="hint" id="countHint">Free plan: up to 4 cards with a small watermark.</p>
+        </fieldset>
+
+        <button type="button" id="generateBtn" class="btn primary">Generate cards</button>
+        <button type="button" id="printBtn" class="btn">🖨️ Print / Save as PDF</button>
+
+        <div class="upsell" id="upsellBox">
+          <h3>Need the full set? Get the Event Pack — $4.90 once</h3>
+          <ul>
+            <li>Up to <strong>100 unique cards</strong> (no duplicates)</li>
+            <li><strong>No watermark</strong>, print-ready layout</li>
+            <li><strong>Caller sheet</strong> included — every number/word in random draw order</li>
+            <li>Letter &amp; A4 layouts, multiple cards per page</li>
+          </ul>
+          <!-- TODO(launch): replace CREEM_CHECKOUT_URL with the real Creem product checkout link.
+               Configure the Creem success/return URL to https://bingocardpack.com/?paid=1 so the
+               soft unlock below triggers after payment. -->
+          <a class="btn buy" id="buyBtn" href="CREEM_CHECKOUT_URL">Get the Event Pack — $4.90 one-time</a>
+          <p class="fineprint">One payment. Yours forever. No account, no subscription, no auto-renew.</p>
+        </div>
+
+        <div class="unlocked-note" id="unlockedNote" hidden>
+          ✅ Event Pack unlocked on this device — up to 100 cards, no watermark, caller sheet included. Thank you!
+        </div>
+      </form>
+
+      <!-- Preview -->
+      <div class="preview-area">
+        <div class="preview-toolbar">
+          <span id="previewStatus">Your cards</span>
+          <label class="field inline">Print layout
+            <select id="perPage">
+              <option value="1">1 card / page</option>
+              <option value="2" selected>2 cards / page</option>
+              <option value="4">4 cards / page</option>
+            </select>
+          </label>
+        </div>
+        <div id="preview" class="card-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><strong>Pick your setup.</strong> Choose a card size, then numbers (1–75 or any range) or words — use a built-in theme or paste your own list.</li>
+      <li><strong>Preview instantly.</strong> Cards generate right in your browser. Shuffle and regenerate until you like the mix — every card is unique.</li>
+      <li><strong>Print and play.</strong> Print at home or save as PDF. The Event Pack adds the full set of up to 100 cards plus a caller sheet so you can run the game.</li>
+    </ol>
+  </section>
+
+  <section class="wrap section" id="pack">
+    <h2>What's in the Event Pack</h2>
+    <div class="pack-grid">
+      <div class="pack-item"><h3>Up to 100 unique cards</h3><p>Every card is checked against the rest of the set — no two players ever get the same card.</p></div>
+      <div class="pack-item"><h3>Caller sheet</h3><p>A ready-to-use draw list with every number or word in random order. Print it, cut it up, or read straight down the list.</p></div>
+      <div class="pack-item"><h3>Print-ready layouts</h3><p>Clean, watermark-free pages sized for US Letter and A4, with 1, 2 or 4 cards per page to save paper and ink.</p></div>
+      <div class="pack-item"><h3>Your words, your game</h3><p>Classroom vocabulary, baby shower terms, holiday themes, training keywords — if you can type it, you can bingo it.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="pricing">
+    <h2>Honest pricing: one-time, not a subscription</h2>
+    <p>Most bingo card sites quietly turn a "cheap trial" into a monthly subscription. We think that's a trap — so we don't do it.</p>
+    <table class="compare">
+      <thead>
+        <tr><th></th><th>Bingo Card Pack</th><th>Typical subscription sites</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Price</th><td><strong>$4.90 once</strong></td><td>$19.95 / month after a "trial"</td></tr>
+        <tr><th>Cost of one event</th><td>$4.90 total</td><td>$19.95+ (and whatever you forget to cancel)</td></tr>
+        <tr><th>Auto-renew</th><td>Never</td><td>Yes, until you cancel</td></tr>
+        <tr><th>Account required</th><td>No</td><td>Usually yes</td></tr>
+        <tr><th>Cards included</th><td>Up to 100 unique cards + caller sheet</td><td>Varies, often watermarked on free tiers</td></tr>
+      </tbody>
+    </table>
+    <p><a class="btn buy" href="CREEM_CHECKOUT_URL">Get the Event Pack — $4.90 one-time</a></p>
+  </section>
+
+  <section class="wrap section" id="faq">
+    <h2>Frequently asked questions</h2>
+    <details><summary>Is it really one-time? No subscription at all?</summary>
+      <p>Really. The Event Pack is a single $4.90 payment. There is no trial that converts, no auto-renew, and nothing to cancel. Pay once, generate and print your set, done.</p></details>
+    <details><summary>Can I print the cards at home?</summary>
+      <p>Yes — that's what it's designed for. Use the Print button and any home printer. The layouts work on US Letter and A4 paper, and you can fit 1, 2 or 4 cards per page. Your browser's print dialog also lets you "Save as PDF".</p></details>
+    <details><summary>Are the cards really all different?</summary>
+      <p>Yes. The generator tracks every card in your set and rejects duplicates, so up to 100 players each get a unique card. The free preview works the same way for its 4 cards.</p></details>
+    <details><summary>What is a caller sheet?</summary>
+      <p>It's the host's draw list: every number (or word) in your game, shuffled into a random order. Print it and read down the list, or cut it into slips and draw from a hat — old school works too.</p></details>
+    <details><summary>Can I use my own words?</summary>
+      <p>Absolutely. Switch to "Words", then paste your list (one per line or comma separated). You need at least as many words as there are spaces on the card — 24 for a 5 × 5 card with a free center. Built-in themes include classroom words, animals, Christmas, baby shower, birthday and more.</p></details>
+    <details><summary>Do I need an account or to install anything?</summary>
+      <p>No account, no install, no app. Everything runs in your browser. Your word lists never leave your device.</p></details>
+    <details><summary>What if I need cards for a big event — a school, church or office party?</summary>
+      <p>That's exactly who the Event Pack is for: up to 100 unique cards covers most classrooms, congregations, reunions and office parties. Print as many copies of the caller sheet as you need.</p></details>
+    <details><summary>How do I get the Event Pack after paying?</summary>
+      <p>Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. If anything goes wrong, contact us and we'll sort it out.</p></details>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Bingo Card Pack · Made for game nights, classrooms and good parties.</p>
+    <p>
+      <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#generator">Back to the generator ↑</a>
+    </p>
+    <div class="legal" id="privacy">
+      <h3>Privacy (short version)</h3>
+      <p>This tool runs entirely in your browser. The words and settings you enter are never uploaded or stored by us. Payments are processed by our payment provider; we never see or store your card details. We do not sell personal data.</p>
+    </div>
+    <div class="legal" id="terms">
+      <h3>Terms (short version)</h3>
+      <p>The free preview is free for personal use. The Event Pack is a one-time purchase that unlocks up to 100 unique cards, watermark-free printing and the caller sheet for your own events and classes. Please don't resell generated card sets as a competing product. If the tool doesn't work for you, contact us and we'll make it right.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Print-only area: populated by app.js right before printing -->
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

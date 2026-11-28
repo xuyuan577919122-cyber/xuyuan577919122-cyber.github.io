@@ -1,0 +1,400 @@
+/* ============================================================
+   Bingo Card Pack — bingo card generator (pure front-end)
+   ------------------------------------------------------------
+   PAID UNLOCK (v1 placeholder): the Event Pack unlock is a
+   FRONT-END SOFT UNLOCK. After Creem checkout, Creem redirects
+   back to this page with ?paid=1 in the URL, which unlocks the
+   full set (100 cards, no watermark, caller sheet). The flag is
+   remembered in localStorage so a refresh keeps it unlocked.
+   This is intentionally simple for v1 — anyone technical could
+   bypass it. Replace with server-side verification (signed
+   return token / webhook-checked session) before scaling ads.
+   CREEM LINK: search this repo for CREEM_CHECKOUT_URL and
+   replace both occurrences (here in the buy buttons in
+   index.html) with the real Creem product checkout URL.
+   ============================================================ */
+'use strict';
+
+/* ---------------- Built-in word themes ---------------- */
+var THEMES = {
+  classroom: {
+    label: 'Classroom Words',
+    words: ['pencil','book','desk','teacher','school','read','write','count','apple','globe',
+      'ruler','paper','crayon','story','music','science','math','history','question','answer',
+      'friend','learn','listen','share','draw','paint','sing','play','lunch','recess',
+      'homework','library','alphabet','number','letter','word','sentence','picture','clock','calendar']
+  },
+  animals: {
+    label: 'Animals',
+    words: ['dog','cat','elephant','lion','tiger','bear','zebra','giraffe','monkey','panda',
+      'rabbit','turtle','frog','snake','horse','cow','pig','sheep','goat','chicken',
+      'duck','owl','eagle','shark','whale','dolphin','penguin','kangaroo','koala','fox',
+      'wolf','deer','mouse','bee','butterfly','ant','spider','fish','bird','donkey']
+  },
+  christmas: {
+    label: 'Christmas',
+    words: ['Santa','reindeer','snowman','elf','sleigh','jingle bells','stocking','chimney','mistletoe','holly',
+      'ornament','tinsel','star','angel','candle','wreath','gingerbread','candy cane','nutcracker','carols',
+      'snowflake','icicle','fireplace','hot cocoa','presents','ribbon','bow','North Pole','Rudolph','Frosty',
+      'December','winter','sled','mittens','scarf','eggnog','fruitcake','poinsettia','garland','twinkle lights']
+  },
+  babyShower: {
+    label: 'Baby Shower',
+    words: ['bottle','diaper','stroller','crib','blanket','pacifier','rattle','onesie','bib','lullaby',
+      'rocking chair','nursery','teddy bear','booties','bassinet','swaddle','milestone','babbling','giggles','nap time',
+      'story time','rubber duck','mobile','highchair','teething','first steps','crawling','peekaboo','lullaby star','moon',
+      'cloud','rainbow','stork','bundle of joy','tiny toes','tiny fingers','sweet dreams','cuddle','snuggle','bedtime story']
+  },
+  birthday: {
+    label: 'Birthday Party',
+    words: ['cake','candles','balloons','presents','party hat','confetti','streamers','banner','cupcakes','ice cream',
+      'pinata','party favors','birthday song','wish','blow out candles','gift wrap','ribbon','bow','invitation','guest list',
+      'games','music','dancing','photo booth','sparklers','chocolate','sprinkles','frosting','party popper','surprise',
+      'cheers','toast','celebration','fun','friends','family','laughter','memories','another year','make a wish']
+  },
+  food: {
+    label: 'Food & Drink',
+    words: ['pizza','burger','sushi','pasta','salad','soup','taco','sandwich','pancakes','waffles',
+      'cheese','bread','butter','eggs','bacon','chicken','steak','salmon','shrimp','rice',
+      'noodles','chocolate','cookies','cake','pie','ice cream','coffee','tea','lemonade','smoothie',
+      'apple','banana','grapes','strawberry','avocado','carrot','broccoli','popcorn','pretzel','honey']
+  },
+  halloween: {
+    label: 'Halloween',
+    words: ['ghost','pumpkin','witch','vampire','zombie','skeleton','mummy','werewolf','bat','black cat',
+      'spider web','haunted house','graveyard','tombstone','cauldron','broomstick','spell','potion','candy','trick or treat',
+      'costume','mask','monster','goblin','phantom','cobweb','full moon','owl','crow','scarecrow',
+      'jack-o-lantern','bonfire','spooky','eerie','howl','scream','fog','midnight','october','boo']
+  }
+};
+
+/* ---------------- Core generation logic (pure, testable) ---------------- */
+
+function shuffle(arr, rng) {
+  rng = rng || Math.random;
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(rng() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+function sample(arr, n, rng) {
+  return shuffle(arr, rng).slice(0, n);
+}
+
+/* Number pool for a card.
+   Classic 5x5 with range exactly 1..75 uses per-column ranges (B/I/N/G/O).
+   Returns an array of `needed` numbers for one card, in cell order (row-major),
+   or null if the pool is too small. */
+function drawNumbers(size, min, max, needed, rng) {
+  if (size === 5 && min === 1 && max === 75) {
+    var cols = [];
+    for (var c = 0; c < 5; c++) {
+      var lo = c * 15 + 1, hi = lo + 14;
+      var col = sample(range(lo, hi), 5, rng);
+      cols.push(col);
+    }
+    var out = [];
+    for (var r = 0; r < 5; r++) for (var k = 0; k < 5; k++) out.push(cols[k][r]);
+    return out; // includes center cell value; caller replaces with FREE if needed
+  }
+  var pool = range(min, max);
+  if (pool.length < needed) return null;
+  return sample(pool, needed, rng);
+}
+
+function range(a, b) {
+  var out = [];
+  for (var i = a; i <= b; i++) out.push(i);
+  return out;
+}
+
+/* Build one card: returns { size, cells: [..] } where cells is row-major,
+   and the center cell is the string 'FREE' when freeSpace applies. */
+function buildCard(opts, rng) {
+  var size = opts.size;
+  var total = size * size;
+  var hasFree = !!opts.freeSpace && size % 2 === 1;
+  var center = Math.floor(total / 2);
+  var needed = hasFree ? total - 1 : total;
+  var values;
+  if (opts.mode === 'numbers') {
+    values = drawNumbers(size, opts.min, opts.max, needed, rng);
+    if (!values) return null;
+    if (size === 5 && opts.min === 1 && opts.max === 75) {
+      // drawNumbers returned all 25 cells; drop center if free space
+      if (hasFree) values.splice(center, 1);
+    }
+  } else {
+    if (!opts.pool || opts.pool.length < needed) return null;
+    values = sample(opts.pool, needed, rng);
+  }
+  var cells = [];
+  var vi = 0;
+  for (var i = 0; i < total; i++) {
+    if (hasFree && i === center) cells.push('FREE');
+    else cells.push(values[vi++]);
+  }
+  return { size: size, cells: cells };
+}
+
+/* Generate a set of unique cards. Returns { cards, error } */
+function generateSet(opts, count, rng) {
+  var seen = {};
+  var cards = [];
+  var attempts = 0;
+  var maxAttempts = count * 300 + 500;
+  while (cards.length < count && attempts < maxAttempts) {
+    attempts++;
+    var card = buildCard(opts, rng);
+    if (!card) return { cards: [], error: 'pool-too-small' };
+    var sig = card.cells.join('|');
+    if (seen[sig]) continue;
+    seen[sig] = true;
+    cards.push(card);
+  }
+  if (cards.length < count) return { cards: cards, error: 'not-enough-unique' };
+  return { cards: cards, error: null };
+}
+
+/* Caller sheet: the full pool in random draw order. */
+function buildCallerList(opts, rng) {
+  if (opts.mode === 'numbers') return shuffle(range(opts.min, opts.max), rng);
+  return shuffle(opts.pool || [], rng);
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { THEMES: THEMES, shuffle: shuffle, sample: sample, range: range,
+    buildCard: buildCard, generateSet: generateSet, buildCallerList: buildCallerList };
+}
+
+/* ---------------- Browser UI ---------------- */
+if (typeof document !== 'undefined') {
+  (function () {
+    var FREE_LIMIT = 4;
+    var PAID_LIMIT = 100;
+
+    /* Soft unlock (v1 placeholder — see header comment). */
+    var unlocked = false;
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('paid') === '1') {
+        unlocked = true;
+        try { localStorage.setItem('bcp_unlocked', '1'); } catch (e) {}
+      } else if (localStorage.getItem('bcp_unlocked') === '1') {
+        unlocked = true;
+      }
+    } catch (e) {}
+
+    var els = {};
+    ['controls','freeSpace','rangeMin','rangeMax','themeSelect','customWords','wordCountHint',
+     'cardCount','countHint','generateBtn','printBtn','preview','previewStatus','perPage',
+     'numberOpts','wordOpts','upsellBox','unlockedNote','printArea'].forEach(function (id) {
+      els[id] = document.getElementById(id);
+    });
+
+    // Populate theme dropdown
+    Object.keys(THEMES).forEach(function (key) {
+      var o = document.createElement('option');
+      o.value = key; o.textContent = THEMES[key].label;
+      els.themeSelect.appendChild(o);
+    });
+
+    var currentCards = [];
+    var currentOpts = null;
+
+    function getMode() {
+      return document.querySelector('input[name="mode"]:checked').value;
+    }
+    function getSize() {
+      return parseInt(document.querySelector('input[name="size"]:checked').value, 10);
+    }
+
+    function parseCustomWords() {
+      var raw = els.customWords.value || '';
+      var parts = raw.split(/[\n,]+/).map(function (s) { return s.trim(); }).filter(Boolean);
+      var seen = {}, out = [];
+      parts.forEach(function (w) { var k = w.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(w); } });
+      return out;
+    }
+
+    function currentPool() {
+      var custom = parseCustomWords();
+      if (custom.length) return custom;
+      var t = THEMES[els.themeSelect.value];
+      return t ? t.words.slice() : [];
+    }
+
+    function readOpts() {
+      var mode = getMode();
+      var size = getSize();
+      var opts = { size: size, mode: mode, freeSpace: els.freeSpace.checked && size % 2 === 1 };
+      if (mode === 'numbers') {
+        var min = parseInt(els.rangeMin.value, 10);
+        var max = parseInt(els.rangeMax.value, 10);
+        if (isNaN(min) || isNaN(max) || max <= min) { min = 1; max = 75; }
+        opts.min = min; opts.max = max;
+      } else {
+        opts.pool = currentPool();
+      }
+      return opts;
+    }
+
+    function neededCells(opts) {
+      var total = opts.size * opts.size;
+      return opts.freeSpace ? total - 1 : total;
+    }
+
+    function updateWordHint() {
+      if (getMode() !== 'words') return;
+      var opts = readOpts();
+      var need = neededCells(opts);
+      var have = opts.pool.length;
+      els.wordCountHint.textContent = 'Word pool: ' + have + ' words · a ' + opts.size + ' × ' + opts.size +
+        ' card needs ' + need + '.';
+      els.wordCountHint.classList.toggle('error', have < need);
+    }
+
+    function updateCountHint() {
+      var max = unlocked ? PAID_LIMIT : FREE_LIMIT;
+      els.countHint.textContent = unlocked
+        ? 'Event Pack: up to ' + PAID_LIMIT + ' unique cards, no watermark.'
+        : 'Free plan: up to ' + FREE_LIMIT + ' cards with a small watermark.';
+      if (parseInt(els.cardCount.value, 10) > max) els.cardCount.value = max;
+    }
+
+    function cardHTML(card, watermark) {
+      var size = card.size;
+      var isWords = typeof card.cells[0] === 'string' && card.cells[0] !== 'FREE' ||
+                    card.cells.some(function (c) { return typeof c === 'string' && c !== 'FREE'; });
+      var letters = ['B','I','N','G','O'];
+      var html = '<div class="bingo-card">';
+      if (size === 5) {
+        html += '<div class="card-title">' + letters.join(' ') + '</div>';
+      } else {
+        html += '<div class="card-title">BINGO</div>';
+      }
+      html += '<table>';
+      for (var r = 0; r < size; r++) {
+        html += '<tr>';
+        for (var c = 0; c < size; c++) {
+          var v = card.cells[r * size + c];
+          if (v === 'FREE') html += '<td class="free">★ FREE</td>';
+          else html += '<td class="' + (typeof v === 'string' ? 'word' : '') + '">' + escapeHTML(String(v)) + '</td>';
+        }
+        html += '</tr>';
+      }
+      html += '</table>';
+      if (watermark) html += '<div class="wm"><span>FREE PREVIEW<br>bingocardpack.com</span></div>';
+      html += '</div>';
+      return html;
+    }
+
+    function escapeHTML(s) {
+      return s.replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+      });
+    }
+
+    function generate() {
+      var opts = readOpts();
+      var max = unlocked ? PAID_LIMIT : FREE_LIMIT;
+      var count = parseInt(els.cardCount.value, 10);
+      if (isNaN(count) || count < 1) count = 1;
+      if (count > max) {
+        count = max;
+        els.cardCount.value = max;
+        if (!unlocked) {
+          els.countHint.textContent = 'Free plan is capped at ' + FREE_LIMIT +
+            ' cards — the Event Pack unlocks up to ' + PAID_LIMIT + '.';
+          els.countHint.classList.add('error');
+          setTimeout(function () { els.countHint.classList.remove('error'); updateCountHint(); }, 4000);
+        }
+      }
+      var need = neededCells(opts);
+      if (opts.mode === 'words' && opts.pool.length < need) {
+        els.previewStatus.textContent = 'Not enough words';
+        els.preview.innerHTML = '<p class="hint error">Your word pool has ' + opts.pool.length +
+          ' words, but a ' + opts.size + ' × ' + opts.size + ' card needs ' + need +
+          '. Pick a theme or paste more words.</p>';
+        currentCards = []; currentOpts = opts;
+        return;
+      }
+      if (opts.mode === 'numbers' && (opts.max - opts.min + 1) < need) {
+        els.previewStatus.textContent = 'Range too small';
+        els.preview.innerHTML = '<p class="hint error">Your number range has ' + (opts.max - opts.min + 1) +
+          ' numbers, but a card needs ' + need + '. Widen the range.</p>';
+        currentCards = []; currentOpts = opts;
+        return;
+      }
+      var res = generateSet(opts, count);
+      if (res.error === 'not-enough-unique') {
+        els.previewStatus.textContent = 'Could only make ' + res.cards.length + ' unique cards';
+      } else {
+        els.previewStatus.textContent = res.cards.length + (res.cards.length === 1 ? ' card' : ' cards') +
+          (unlocked ? ' · Event Pack' : ' · free preview');
+      }
+      currentCards = res.cards;
+      currentOpts = opts;
+      els.preview.innerHTML = currentCards.map(function (c) { return cardHTML(c, !unlocked); }).join('');
+    }
+
+    function buildPrintArea() {
+      if (!currentCards.length) generate();
+      if (!currentCards.length) return false;
+      var per = parseInt(els.perPage.value, 10) || 2;
+      var html = '';
+      for (var i = 0; i < currentCards.length; i += per) {
+        html += '<div class="print-page"><div class="print-grid pp' + per + '">';
+        for (var j = i; j < Math.min(i + per, currentCards.length); j++) {
+          html += cardHTML(currentCards[j], !unlocked);
+        }
+        html += '</div></div>';
+      }
+      // Caller sheet (paid perk; free tier gets it only when unlocked)
+      if (unlocked) {
+        var list = buildCallerList(currentOpts);
+        html += '<div class="print-page caller-sheet"><h2>Caller Sheet — draw list</h2>' +
+          '<p>Read down the list in order, or cut along the lines and draw from a hat. ' +
+          list.length + ' entries total.</p><div class="caller-list">' +
+          list.map(function (v, idx) { return '<div>' + (idx + 1) + '. ' + escapeHTML(String(v)) + '</div>'; }).join('') +
+          '</div></div>';
+      }
+      els.printArea.innerHTML = html;
+      return true;
+    }
+
+    // Events
+    els.generateBtn.addEventListener('click', generate);
+    els.printBtn.addEventListener('click', function () {
+      if (buildPrintArea()) window.print();
+    });
+    document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+      r.addEventListener('change', function () {
+        var words = getMode() === 'words';
+        els.numberOpts.hidden = words;
+        els.wordOpts.hidden = !words;
+        updateWordHint();
+        generate();
+      });
+    });
+    document.querySelectorAll('input[name="size"]').forEach(function (r) {
+      r.addEventListener('change', function () { updateWordHint(); generate(); });
+    });
+    ['freeSpace','rangeMin','rangeMax','themeSelect','customWords','cardCount'].forEach(function (id) {
+      els[id].addEventListener('input', function () { updateWordHint(); });
+      els[id].addEventListener('change', generate);
+    });
+
+    // Unlock UI state
+    if (unlocked) {
+      els.upsellBox.hidden = true;
+      els.unlockedNote.hidden = false;
+    }
+    updateCountHint();
+    updateWordHint();
+    generate(); // first paint: 4 free 5x5 number cards
+  })();
+}
