@@ -112,3 +112,9 @@ details p{color:var(--muted);margin:8px 0 4px}
   .bingo-card td{height:36px;font-size:.95rem}
   .header-tag{display:none}
 }
+
+/* Seasonal banner */
+.season-banner { display:flex; align-items:center; gap:16px; flex-wrap:wrap; background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:14px 18px; margin:18px 0 6px; }
+.season-banner p { margin:0; color:#14532d; flex:1 1 320px; }
+.season-btn { background:#b91c1c; color:#fff; border:none; cursor:pointer; }
+.season-btn:hover { background:#991b1b; }

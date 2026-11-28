@@ -17,6 +17,13 @@
 
 /* ---------------- Built-in word themes ---------------- */
 var THEMES = {
+  christmas: {
+    label: 'Christmas',
+    words: ['Santa','reindeer','snowman','elf','sleigh','jingle bells','stocking','chimney','mistletoe','holly',
+      'ornament','tinsel','star','angel','candle','wreath','gingerbread','candy cane','nutcracker','carols',
+      'snowflake','icicle','fireplace','hot cocoa','presents','ribbon','bow','North Pole','Rudolph','Frosty',
+      'December','winter','sled','mittens','scarf','eggnog','fruitcake','poinsettia','garland','twinkle lights']
+  },
   classroom: {
     label: 'Classroom Words',
     words: ['pencil','book','desk','teacher','school','read','write','count','apple','globe',
@@ -30,13 +37,6 @@ var THEMES = {
       'rabbit','turtle','frog','snake','horse','cow','pig','sheep','goat','chicken',
       'duck','owl','eagle','shark','whale','dolphin','penguin','kangaroo','koala','fox',
       'wolf','deer','mouse','bee','butterfly','ant','spider','fish','bird','donkey']
-  },
-  christmas: {
-    label: 'Christmas',
-    words: ['Santa','reindeer','snowman','elf','sleigh','jingle bells','stocking','chimney','mistletoe','holly',
-      'ornament','tinsel','star','angel','candle','wreath','gingerbread','candy cane','nutcracker','carols',
-      'snowflake','icicle','fireplace','hot cocoa','presents','ribbon','bow','North Pole','Rudolph','Frosty',
-      'December','winter','sled','mittens','scarf','eggnog','fruitcake','poinsettia','garland','twinkle lights']
   },
   babyShower: {
     label: 'Baby Shower',

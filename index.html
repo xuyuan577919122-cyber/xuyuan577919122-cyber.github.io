@@ -123,6 +123,10 @@
     <h1>Bingo Card Generator</h1>
     <p class="sub">Make custom printable bingo cards in seconds — with classic numbers or your own words.
     Free preview below. When you're ready, grab the Event Pack once and print your whole game.</p>
+    <div class="season-banner">
+      <p>🎄 <strong>Christmas party or classroom celebration coming up?</strong> Start with the Christmas theme — 40 holiday words, ready to print.</p>
+      <button type="button" class="btn season-btn" onclick="document.querySelector('input[name=&quot;mode&quot;][value=&quot;words&quot;]').click();var s=document.getElementById('themeSelect');s.value='christmas';s.dispatchEvent(new Event('change',{bubbles:true}));">Use the Christmas theme</button>
+    </div>
 
     <div class="tool-grid">
       <!-- Controls -->
