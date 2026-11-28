@@ -118,3 +118,6 @@ details p{color:var(--muted);margin:8px 0 4px}
 .season-banner p { margin:0; color:#14532d; flex:1 1 320px; }
 .season-btn { background:#b91c1c; color:#fff; border:none; cursor:pointer; }
 .season-btn:hover { background:#991b1b; }
+
+/* First-screen facts line (A3 answer-first) */
+.facts { color:#444; margin:6px 0 0; font-size:.98em; }
