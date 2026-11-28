@@ -1,0 +1,11 @@
+# Bingo Card Pack
+
+Bingo Card Pack is a free online bingo card generator that makes printable 3×3, 4×4 and 5×5 cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.
+
+## Core page
+
+- Home / bingo card generator: https://bingocardpack.com/
+
+## What problem it solves
+
+Hosts, teachers and families need a full set of unique, ready-to-print bingo cards for a class, party or event without making them by hand or paying a monthly subscription — Bingo Card Pack generates the whole set, plus the host's caller sheet, in seconds, right in the browser.
