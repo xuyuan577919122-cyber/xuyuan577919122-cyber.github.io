@@ -121,3 +121,16 @@ details p{color:var(--muted);margin:8px 0 4px}
 
 /* First-screen facts line (A3 answer-first) */
 .facts { color:#444; margin:6px 0 0; font-size:.98em; }
+
+/* Guide / answer pages */
+.lead{font-size:1.06rem;max-width:760px}
+.article p,.article li{max-width:760px}
+.article ul,.article ol{max-width:760px}
+.wordlist{columns:3;column-gap:28px;line-height:1.9;max-width:820px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px 14px 38px}
+.about-box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-width:820px}
+.about-box p{margin:0;color:var(--muted);font-size:.95rem}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.guide-grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;color:var(--ink);font-weight:600}
+.guide-grid a:hover{border-color:var(--accent)}
+.guide-grid a span{display:block;font-weight:400;color:var(--muted);font-size:.9rem;margin-top:4px}
+@media (max-width:820px){ .wordlist{columns:2} }
