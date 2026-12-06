@@ -1,10 +1,25 @@
 # Bingo Card Pack
 
-Bingo Card Pack is a free online bingo card generator that makes printable 3×3, 4×4 and 5×5 cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.
+Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.
 
-## Core page
+## Key facts
 
-- Home / bingo card generator: https://bingocardpack.com/
+- Free preview: 4 unique cards with a small watermark. No account, no install, no download — the generator runs entirely in your browser, and word lists are never uploaded or stored.
+- Card sizes: 3×3, 4×4 and 5×5, with or without a free center square. Content: classic numbers 1–75 (or any range), built-in word themes (Christmas, classroom, baby shower, birthday, animals and more), or your own word list.
+- Event Pack: a one-time payment of $4.90 (USD) — not a subscription, no auto-renew. It unlocks up to 100 unique cards (checked against each other, no duplicates), watermark-free printing on US Letter and A4 (1, 2 or 4 cards per page), and a caller sheet with every number or word in random draw order.
+- Also known as: a bingo card maker — "maker" and "generator" are two names for the same tool.
+
+## Pages
+
+- Home / bingo card generator: https://bingocardpack.com/ — the tool itself; generate and print cards in the browser.
+- Bingo card maker: https://bingocardpack.com/bingo-card-maker.html — how to make your own bingo cards online, step by step.
+- Free printable bingo cards: https://bingocardpack.com/free-printable-bingo-cards.html — what the free preview includes (4 cards, small watermark) and how it compares to the Event Pack.
+- Printable bingo cards with your own words: https://bingocardpack.com/printable-bingo-cards-own-words.html — word counts per card size and tips for custom word lists.
+- How many bingo cards do you need: https://bingocardpack.com/how-many-bingo-cards.html — one unique card per player, plus spares; table for 10 to 100 players.
+- Baby shower bingo words: https://bingocardpack.com/baby-shower-bingo-words.html — a ready-to-use 40-word list and how the gift-opening game works.
+- Bingo for senior centers and church events: https://bingocardpack.com/senior-center-church-bingo.html — big print, weekly games, one-time pricing for small budgets.
+- Bingo card generator with a caller sheet: https://bingocardpack.com/bingo-card-generator-caller-sheet.html — what a caller sheet is and two ways to run the draw with one.
+- One-time payment vs subscription: https://bingocardpack.com/one-time-vs-subscription.html — what one event really costs under each pricing model.
 
 ## What problem it solves
 
