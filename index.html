@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bingo Card Generator — Print Custom Bingo Cards, One-Time $4.90, No Subscription</title>
+<title>Bingo Card Generator — Free Printable Bingo Cards, Numbers or Your Own Words</title>
 <meta name="description" content="Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bingocardpack.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bingo Card Pack">
-<meta property="og:title" content="Bingo Card Generator — One-Time $4.90, No Subscription">
+<meta property="og:title" content="Bingo Card Generator — Free Printable Bingo Cards, No Subscription">
 <meta property="og:description" content="Generate and print custom bingo cards in seconds. Up to 100 unique cards plus a caller sheet for one flat price. No monthly subscription.">
 <meta property="og:url" content="https://bingocardpack.com/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Bingo Card Generator — One-Time $4.90, No Subscription">
+<meta name="twitter:title" content="Bingo Card Generator — Free Printable Bingo Cards, No Subscription">
 <meta name="twitter:description" content="Custom printable bingo cards with numbers or your own words. One-time price, no subscription trap.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎱</text></svg>">
 <link rel="stylesheet" href="styles.css">
@@ -95,7 +95,15 @@
       "name": "How do I get the Event Pack after paying?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. If anything goes wrong, contact us and we'll sort it out."
+        "text": "Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. The unlock lives in the browser you paid with, so come back to this page in that same browser. If it still shows as locked, email xuyuan577919122@gmail.com and we'll fix it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I get a refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Event Pack is a one-time purchase and all sales are final. If a technical problem stops your unlock from working, email xuyuan577919122@gmail.com and we'll fix it."
       }
     }
   ]
@@ -115,20 +123,33 @@
 <header class="site-header">
   <div class="wrap header-inner">
     <div class="logo">🎱 Bingo Card Pack</div>
-    <div class="header-tag">One-time price · No subscription</div>
+    <div class="header-tag">Free to start · No subscription</div>
   </div>
 </header>
 
 <main>
   <section class="tool-section wrap" id="generator">
     <h1>Bingo Card Generator</h1>
-    <p class="sub">Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.</p>
+    <p class="sub">Make printable bingo cards in seconds — free. Pick numbers (1–75 or any range), or use your own words with a ready-made theme, then print at home.</p>
     <p class="facts">Free preview: 4 cards with a small watermark. No account, no install — everything runs in your browser.</p>
-    <div class="season-banner">
-      <p>🎄 <strong>Christmas party or classroom celebration coming up?</strong> Start with the Christmas theme — 40 holiday words, ready to print.</p>
-      <button type="button" class="btn season-btn" onclick="document.querySelector('input[name=&quot;mode&quot;][value=&quot;words&quot;]').click();var s=document.getElementById('themeSelect');s.value='christmas';s.dispatchEvent(new Event('change',{bubbles:true}));">Use the Christmas theme</button>
+    <div class="quick-start">
+      <div class="quick-row">
+        <span class="quick-label">Popular word themes:</span>
+        <button type="button" class="chip" data-theme="classroom">🎓 Classroom</button>
+        <button type="button" class="chip" data-theme="babyShower">🍼 Baby Shower</button>
+        <button type="button" class="chip" data-theme="birthday">🎂 Birthday</button>
+        <button type="button" class="chip" data-theme="christmas">🎄 Christmas</button>
+        <button type="button" class="chip" data-theme="animals">🐶 Animals</button>
+        <button type="button" class="chip" data-theme="halloween">🎃 Halloween</button>
+      </div>
+      <div class="quick-row">
+        <span class="quick-label">Ready-made setups:</span>
+        <button type="button" class="chip" data-preset="class30">Classroom · 30 cards</button>
+        <button type="button" class="chip" data-preset="party20">Party · 20 cards</button>
+        <button type="button" class="chip" data-preset="senior">Seniors · big print</button>
+        <a class="chip link-chip" href="/senior-center-church-bingo.html">Senior &amp; church bingo guide →</a>
+      </div>
     </div>
-
     <div class="tool-grid">
       <!-- Controls -->
       <form class="controls" id="controls" autocomplete="off">
@@ -176,25 +197,13 @@
             <input type="number" id="cardCount" value="4" min="1" max="100">
           </label>
           <p class="hint" id="countHint">Free plan: up to 4 cards with a small watermark.</p>
+          <p class="hint" id="dupHint" hidden>Heads up: cards made in separate free batches aren't checked against each other, so duplicates can sneak into a big set. The Event Pack checks every card in the set against all the others.</p>
         </fieldset>
 
         <button type="button" id="generateBtn" class="btn primary">Generate cards</button>
         <button type="button" id="printBtn" class="btn">🖨️ Print / Save as PDF</button>
 
-        <div class="upsell" id="upsellBox">
-          <h3>Need the full set? Get the Event Pack — $4.90 once</h3>
-          <ul>
-            <li>Up to <strong>100 unique cards</strong> (no duplicates)</li>
-            <li><strong>No watermark</strong>, print-ready layout</li>
-            <li><strong>Caller sheet</strong> included — every number/word in random draw order</li>
-            <li>Letter &amp; A4 layouts, multiple cards per page</li>
-          </ul>
-          <!-- TODO(launch): replace https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h with the real Creem product checkout link.
-               Configure the Creem success/return URL to https://bingocardpack.com/?paid=1 so the
-               soft unlock below triggers after payment. -->
-          <a class="btn buy" id="buyBtn" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Get the Event Pack — $4.90 one-time</a>
-          <p class="fineprint">One payment. Yours forever. No account, no subscription, no auto-renew.</p>
-        </div>
+        <p class="upsell-teaser" id="upsellTeaser">Need more than 4 cards? <a href="#pack">See the Event Pack</a> — up to 100 unique cards, no watermark, caller sheet included.</p>
 
         <div class="unlocked-note" id="unlockedNote" hidden>
           ✅ Event Pack unlocked on this device — up to 100 cards, no watermark, caller sheet included. Thank you!
@@ -216,6 +225,24 @@
         <div id="preview" class="card-grid"></div>
       </div>
     </div>
+
+    <div class="upsell" id="upsellBox" hidden>
+      <h3>Need the full set? Get the Event Pack — $4.90 once</h3>
+      <ul>
+        <li>Up to <strong>100 unique cards</strong> (no duplicates)</li>
+        <li><strong>No watermark</strong>, print-ready layout</li>
+        <li><strong>Caller sheet</strong> included — every number/word in random draw order</li>
+        <li>Letter &amp; A4 layouts, multiple cards per page</li>
+      </ul>
+      <a class="btn buy" id="buyBtn" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Get the Event Pack — $4.90 one-time</a>
+      <p class="fineprint">One-time purchase — all sales are final. Secure checkout by card through Creem — you'll be sent straight back to this page and the full set unlocks on this device right away. No account, no subscription, no auto-renew.</p>
+      <p class="fineprint">Paid but not unlocked? Reopen this page in the same browser you paid with — or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
+    </div>
+
+    <div class="season-banner">
+      <p>🎄 <strong>Christmas party or classroom celebration coming up?</strong> Start with the Christmas theme — 40 holiday words, ready to print.</p>
+      <button type="button" class="btn season-btn" onclick="document.querySelector('input[name=&quot;mode&quot;][value=&quot;words&quot;]').click();var s=document.getElementById('themeSelect');s.value='christmas';s.dispatchEvent(new Event('change',{bubbles:true}));">Use the Christmas theme</button>
+    </div>
   </section>
 
   <section class="wrap section" id="how">
@@ -225,21 +252,40 @@
       <li><strong>Preview instantly.</strong> Cards generate right in your browser. Shuffle and regenerate until you like the mix — every card is unique.</li>
       <li><strong>Print and play.</strong> Print at home or save as PDF. The Event Pack adds the full set of up to 100 cards plus a caller sheet so you can run the game.</li>
     </ol>
+    <figure class="showcase">
+      <img src="demo/2-generated.png" alt="The bingo card generator with a finished set of four printed cards" loading="lazy">
+      <figcaption>A finished set in the generator — this is what comes out of your printer.</figcaption>
+    </figure>
   </section>
 
   <section class="wrap section" id="pack">
     <h2>What's in the Event Pack</h2>
     <div class="pack-grid">
       <div class="pack-item"><h3>Up to 100 unique cards</h3><p>Every card is checked against the rest of the set — no two players ever get the same card.</p></div>
-      <div class="pack-item"><h3>Caller sheet</h3><p>A ready-to-use draw list with every number or word in random order. Print it, cut it up, or read straight down the list.</p></div>
+      <div class="pack-item"><h3>Caller sheet</h3><p>The host's cheat sheet: every number or word in your game, shuffled into the order to call them. Print one page, read down the list as you run the game — no bingo cage, no app, no losing track of what's been called.</p></div>
       <div class="pack-item"><h3>Print-ready layouts</h3><p>Clean, watermark-free pages sized for US Letter and A4, with 1, 2 or 4 cards per page to save paper and ink.</p></div>
       <div class="pack-item"><h3>Your words, your game</h3><p>Classroom vocabulary, baby shower terms, holiday themes, training keywords — if you can type it, you can bingo it.</p></div>
+    </div>
+    <div class="pack-media">
+      <figure>
+        <img src="assets/set-preview.png" alt="Eight cards from a generated 100-card Event Pack set, each one different" loading="lazy">
+        <figcaption><strong>The full set, for real.</strong> Part of an actual 100-card set generated here — every card checked against the others, no duplicates.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/caller-sheet-sample.png" alt="A printed caller sheet listing baby shower words in draw order" loading="lazy">
+        <figcaption><strong>The caller sheet.</strong> Your whole game in draw order on one page — print it and read down the list while you host.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/watermark-compare.png" alt="The same bingo card with the free preview watermark and without it in the Event Pack" loading="lazy">
+        <figcaption><strong>Watermark, on and off.</strong> The same card as a free preview (left) and in the Event Pack (right).</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="wrap section" id="pricing">
     <h2>Honest pricing: one-time, not a subscription</h2>
     <p>Most bingo card sites quietly turn a "cheap trial" into a monthly subscription. We think that's a trap — so we don't do it.</p>
+    <div class="compare-wrap">
     <table class="compare">
       <thead>
         <tr><th></th><th>Bingo Card Pack</th><th>Typical subscription sites</th></tr>
@@ -252,7 +298,11 @@
         <tr><th>Cards included</th><td>Up to 100 unique cards + caller sheet</td><td>Varies, often watermarked on free tiers</td></tr>
       </tbody>
     </table>
+    </div>
     <p><a class="btn buy" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Get the Event Pack — $4.90 one-time</a></p>
+    <p class="fineprint">One-time purchase — all sales are final. Secure checkout by card through Creem; after paying you'll be sent straight back here and the full set unlocks on this device right away.</p>
+    <p class="fineprint">Paid but not unlocked? Reopen this page in the same browser you paid with — or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
+    <p class="fineprint">Launched on <a href="https://www.producthunt.com" rel="noopener">Product Hunt</a> — that's where some of our first visitors found us.</p>
   </section>
 
   <section class="wrap section" id="guides">
@@ -286,13 +336,18 @@
     <details><summary>What if I need cards for a big event — a school, church or office party?</summary>
       <p>That's exactly who the Event Pack is for: up to 100 unique cards covers most classrooms, congregations, reunions and office parties. Print as many copies of the caller sheet as you need.</p></details>
     <details><summary>How do I get the Event Pack after paying?</summary>
-      <p>Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. If anything goes wrong, contact us and we'll sort it out.</p></details>
+      <p>Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. The unlock lives in the browser you paid with, so come back to this page in that same browser.</p></details>
+    <details><summary>What if I paid but the Event Pack didn't unlock?</summary>
+      <p>First, reopen this page in the same browser you used to pay — the unlock is stored there. Still locked? Email us at <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> with the email you paid with and we'll fix it.</p></details>
+    <details><summary>Can I get a refund?</summary>
+      <p>The Event Pack is a one-time purchase and all sales are final. If a technical problem stops your unlock from working, email us and we'll fix it — you won't be left with a pack you can't use.</p></details>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <p>© 2026 Bingo Card Pack · Made for game nights, classrooms and good parties.</p>
+    <p>Questions, or a payment that didn't unlock? Email us: <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a></p>
     <p>
       <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#generator">Back to the generator ↑</a>
     </p>
@@ -302,7 +357,7 @@
     </div>
     <div class="legal" id="terms">
       <h3>Terms (short version)</h3>
-      <p>The free preview is free for personal use. The Event Pack is a one-time purchase that unlocks up to 100 unique cards, watermark-free printing and the caller sheet for your own events and classes. Please don't resell generated card sets as a competing product. If the tool doesn't work for you, contact us and we'll make it right.</p>
+      <p>The free preview is free for personal use. The Event Pack is a one-time purchase that unlocks up to 100 unique cards, watermark-free printing and the caller sheet for your own events and classes. Please don't resell generated card sets as a competing product. One-time purchase — all sales are final, and we don't offer refunds. The unlock is stored in the browser you paid with; if a technical problem stops your unlock from working, reopen this page in that same browser, or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
     </div>
   </div>
 </footer>

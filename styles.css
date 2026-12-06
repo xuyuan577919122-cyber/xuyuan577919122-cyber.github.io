@@ -44,7 +44,25 @@ h3{margin:.2em 0 .35em}
 .btn.buy{background:var(--good);border-color:var(--good);color:#fff}
 .btn.buy:hover{filter:brightness(1.08)}
 
-.upsell{background:var(--warn-bg);border:1px solid #f0dfae;border-radius:10px;padding:12px 14px;margin-top:14px}
+.upsell{background:var(--warn-bg);border:1px solid #f0dfae;border-radius:10px;padding:12px 14px;margin-top:18px}
+.upsell .btn.buy{max-width:420px}
+.upsell-teaser{font-size:.9rem;color:var(--muted);margin:12px 0 0}
+
+/* First-screen theme / preset shortcuts */
+.quick-start{margin:14px 0 4px;display:grid;gap:8px}
+.quick-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quick-label{font-size:.88rem;font-weight:700;color:var(--muted)}
+.chip{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+.chip:hover{border-color:var(--accent);background:#f0eaff}
+.link-chip{color:var(--accent)}
+
+/* Showcase figures (real generated output) */
+.showcase{margin:18px 0 0;max-width:820px}
+.showcase img{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;display:block}
+.showcase figcaption,.pack-media figcaption{color:var(--muted);font-size:.88rem;margin-top:6px}
+.pack-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:16px;align-items:start}
+.pack-media figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pack-media img{width:100%;height:auto;display:block;border-radius:8px}
 .upsell h3{font-size:1rem}
 .upsell ul{margin:6px 0 10px;padding-left:18px;font-size:.92rem}
 .fineprint{font-size:.8rem;color:var(--muted);margin:8px 0 0;text-align:center}
@@ -70,7 +88,8 @@ h3{margin:.2em 0 .35em}
 .pack-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .pack-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .pack-item p{color:var(--muted);margin:0;font-size:.94rem}
-.compare{border-collapse:collapse;width:100%;max-width:760px;background:#fff}
+.compare-wrap{overflow-x:auto}
+.compare{border-collapse:collapse;width:100%;min-width:560px;max-width:760px;background:#fff}
 .compare th,.compare td{border:1px solid var(--line);padding:9px 12px;text-align:left;font-size:.95rem}
 .compare thead th{background:#f0eaff}
 details{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;max-width:820px}
@@ -107,10 +126,11 @@ details p{color:var(--muted);margin:8px 0 4px}
 
 @media (max-width:820px){
   .tool-grid{grid-template-columns:1fr}
+  .preview-area{order:-1}
   h1{font-size:1.6rem}
   .card-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
   .bingo-card td{height:36px;font-size:.95rem}
-  .header-tag{display:none}
+  .header-tag{display:block;font-size:.75rem}
 }
 
 /* Seasonal banner */

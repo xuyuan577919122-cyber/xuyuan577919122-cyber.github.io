@@ -190,8 +190,8 @@ if (typeof document !== 'undefined') {
 
     var els = {};
     ['controls','freeSpace','rangeMin','rangeMax','themeSelect','customWords','wordCountHint',
-     'cardCount','countHint','generateBtn','printBtn','preview','previewStatus','perPage',
-     'numberOpts','wordOpts','upsellBox','unlockedNote','printArea'].forEach(function (id) {
+     'cardCount','countHint','dupHint','generateBtn','printBtn','preview','previewStatus','perPage',
+     'numberOpts','wordOpts','upsellBox','upsellTeaser','unlockedNote','printArea'].forEach(function (id) {
       els[id] = document.getElementById(id);
     });
 
@@ -204,6 +204,22 @@ if (typeof document !== 'undefined') {
 
     var currentCards = [];
     var currentOpts = null;
+    var userGenerates = 0;   // generate runs triggered by the visitor (not first paint)
+    var wantMore = false;    // visitor asked for more cards than the free plan gives
+
+    /* Event Pack box stays out of the way until the visitor has made cards
+       or asked for more than the free 4 — no selling before the first win. */
+    function refreshUpsell() {
+      if (unlocked) {
+        els.upsellBox.hidden = true;
+        els.upsellTeaser.hidden = true;
+        return;
+      }
+      var show = userGenerates > 0 || wantMore;
+      els.upsellBox.hidden = !show;
+      els.upsellTeaser.hidden = show;
+      if (wantMore || userGenerates >= 2) els.dupHint.hidden = false;
+    }
 
     function getMode() {
       return document.querySelector('input[name="mode"]:checked').value;
@@ -303,6 +319,7 @@ if (typeof document !== 'undefined') {
       var max = unlocked ? PAID_LIMIT : FREE_LIMIT;
       var count = parseInt(els.cardCount.value, 10);
       if (isNaN(count) || count < 1) count = 1;
+      if (!unlocked && count > FREE_LIMIT) wantMore = true;
       if (count > max) {
         count = max;
         els.cardCount.value = max;
@@ -339,6 +356,12 @@ if (typeof document !== 'undefined') {
       currentCards = res.cards;
       currentOpts = opts;
       els.preview.innerHTML = currentCards.map(function (c) { return cardHTML(c, !unlocked); }).join('');
+      refreshUpsell();
+    }
+
+    function userGenerate() {
+      userGenerates++;
+      generate();
     }
 
     function buildPrintArea() {
@@ -367,7 +390,7 @@ if (typeof document !== 'undefined') {
     }
 
     // Events
-    els.generateBtn.addEventListener('click', generate);
+    els.generateBtn.addEventListener('click', userGenerate);
     els.printBtn.addEventListener('click', function () {
       if (buildPrintArea()) window.print();
     });
@@ -377,24 +400,70 @@ if (typeof document !== 'undefined') {
         els.numberOpts.hidden = words;
         els.wordOpts.hidden = !words;
         updateWordHint();
-        generate();
+        userGenerate();
       });
     });
     document.querySelectorAll('input[name="size"]').forEach(function (r) {
-      r.addEventListener('change', function () { updateWordHint(); generate(); });
+      r.addEventListener('change', function () { updateWordHint(); userGenerate(); });
     });
     ['freeSpace','rangeMin','rangeMax','themeSelect','customWords','cardCount'].forEach(function (id) {
-      els[id].addEventListener('input', function () { updateWordHint(); });
-      els[id].addEventListener('change', generate);
+      els[id].addEventListener('input', function () {
+        updateWordHint();
+        if (id === 'cardCount' && !unlocked &&
+            parseInt(els.cardCount.value, 10) > FREE_LIMIT) { wantMore = true; refreshUpsell(); }
+      });
+      els[id].addEventListener('change', userGenerate);
+    });
+
+    /* First-screen shortcuts: word themes and ready-made setups.
+       They only set the same controls a visitor would set by hand. */
+    function setMode(mode) {
+      var radio = document.querySelector('input[name="mode"][value="' + mode + '"]');
+      if (radio && !radio.checked) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event('change', { bubbles: true }));
+        return true; // the change handler regenerates
+      }
+      return false;
+    }
+    function pickTheme(key) {
+      els.themeSelect.value = key;
+      els.customWords.value = '';
+      var regenerated = setMode('words'); // its change handler regenerates with the theme already set
+      updateWordHint();
+      if (!regenerated) userGenerate();
+      document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+    }
+    document.querySelectorAll('[data-theme]').forEach(function (btn) {
+      btn.addEventListener('click', function () { pickTheme(btn.getAttribute('data-theme')); });
+    });
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var preset = btn.getAttribute('data-preset');
+        if (preset === 'class30') {
+          els.cardCount.value = 30;
+          pickTheme('classroom');
+        } else if (preset === 'party20') {
+          els.cardCount.value = 20;
+          if (!setMode('numbers')) userGenerate();
+        } else if (preset === 'senior') {
+          els.cardCount.value = 10;
+          els.perPage.value = '1'; // one big card per printed page
+          if (!setMode('numbers')) userGenerate();
+        }
+        document.getElementById('generator').scrollIntoView({ behavior: 'smooth' });
+      });
     });
 
     // Unlock UI state
     if (unlocked) {
       els.upsellBox.hidden = true;
+      els.upsellTeaser.hidden = true;
       els.unlockedNote.hidden = false;
     }
     updateCountHint();
     updateWordHint();
     generate(); // first paint: 4 free 5x5 number cards
+    refreshUpsell();
   })();
 }
