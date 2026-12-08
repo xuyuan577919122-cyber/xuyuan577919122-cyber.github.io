@@ -1,12 +1,12 @@
 # Bingo Card Pack
 
-Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.
+Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. Three one-time packs unlock watermark-free printing: Starter ($2.90, 30 unique cards), Event ($4.90, 100 unique cards plus caller sheet) and Party ($9.90, 300 unique cards plus caller sheet). No subscription.
 
 ## Key facts
 
 - Free preview: 4 unique cards with a small watermark. No account, no install, no download — the generator runs entirely in your browser, and word lists are never uploaded or stored.
 - Card sizes: 3×3, 4×4 and 5×5, with or without a free center square. Content: classic numbers 1–75 (or any range), built-in word themes (Christmas, classroom, baby shower, birthday, animals and more), or your own word list.
-- Event Pack: a one-time payment of $4.90 (USD) — not a subscription, no auto-renew. It unlocks up to 100 unique cards (checked against each other, no duplicates), watermark-free printing on US Letter and A4 (1, 2 or 4 cards per page), and a caller sheet with every number or word in random draw order.
+- One-time packs (USD, no subscription or auto-renew): Starter $2.90 for up to 30 cards, Event $4.90 for up to 100 cards plus caller sheet, and Party $9.90 for up to 300 cards plus caller sheet. All packs check cards for duplicates within each set and unlock watermark-free printing on US Letter and A4 (1, 2 or 4 cards per page). The Event and Party caller sheets list every number or word in random draw order.
 - Also known as: a bingo card maker — "maker" and "generator" are two names for the same tool.
 - Support: xuyuan577919122@gmail.com. All sales are final (no refunds); if a technical problem stops an unlock from working, support will fix it. The unlock is stored in the browser used for payment.
 

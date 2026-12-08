@@ -1,17 +1,14 @@
 /* ============================================================
    Bingo Card Pack — bingo card generator (pure front-end)
    ------------------------------------------------------------
-   PAID UNLOCK (v1 placeholder): the Event Pack unlock is a
+   PAID UNLOCK (v1 placeholder): each pack tier uses a
    FRONT-END SOFT UNLOCK. After Creem checkout, Creem redirects
-   back to this page with ?paid=1 in the URL, which unlocks the
-   full set (100 cards, no watermark, caller sheet). The flag is
-   remembered in localStorage so a refresh keeps it unlocked.
+   back to this page with ?paid=starter, ?paid=1 (Event), or
+   ?paid=party, unlocking the pack's card limit and perks. The
+   highest unlocked tier is remembered in localStorage.
    This is intentionally simple for v1 — anyone technical could
    bypass it. Replace with server-side verification (signed
    return token / webhook-checked session) before scaling ads.
-   CREEM LINK: search this repo for CREEM_CHECKOUT_URL and
-   replace both occurrences (here in the buy buttons in
-   index.html) with the real Creem product checkout URL.
    ============================================================ */
 'use strict';
 
@@ -174,19 +171,33 @@ if (typeof module !== 'undefined' && module.exports) {
 if (typeof document !== 'undefined') {
   (function () {
     var FREE_LIMIT = 4;
-    var PAID_LIMIT = 100;
+    var TIERS = {
+      starter: { limit: 30,  caller: false, label: 'Starter Pack' },
+      event:   { limit: 100, caller: true,  label: 'Event Pack' },
+      party:   { limit: 300, caller: true,  label: 'Party Pack' }
+    };
 
     /* Soft unlock (v1 placeholder — see header comment). */
-    var unlocked = false;
+    var tier = null;
     try {
-      var params = new URLSearchParams(window.location.search);
-      if (params.get('paid') === '1') {
-        unlocked = true;
-        try { localStorage.setItem('bcp_unlocked', '1'); } catch (e) {}
-      } else if (localStorage.getItem('bcp_unlocked') === '1') {
-        unlocked = true;
-      }
+      var stored = localStorage.getItem('bcp_tier');
+      if (Object.prototype.hasOwnProperty.call(TIERS, stored)) tier = stored;
+      else if (stored === null && localStorage.getItem('bcp_unlocked') === '1') tier = 'event';
     } catch (e) {}
+    var paid = new URLSearchParams(window.location.search).get('paid');
+    var granted = paid === '1' ? 'event' : paid === 'starter' || paid === 'party' ? paid : null;
+    if (granted) {
+      if (TIERS[granted].limit > paidLimit()) tier = granted;
+      try {
+        localStorage.setItem('bcp_tier', tier);
+        localStorage.setItem('bcp_unlocked', '1');
+      } catch (e) {}
+    }
+
+    function currentTier() { return tier; }
+    function paidLimit() { return currentTier() ? TIERS[currentTier()].limit : FREE_LIMIT; }
+
+    var unlocked = currentTier() !== null;
 
     var els = {};
     ['controls','freeSpace','rangeMin','rangeMax','themeSelect','customWords','wordCountHint',
@@ -207,7 +218,7 @@ if (typeof document !== 'undefined') {
     var userGenerates = 0;   // generate runs triggered by the visitor (not first paint)
     var wantMore = false;    // visitor asked for more cards than the free plan gives
 
-    /* Event Pack box stays out of the way until the visitor has made cards
+    /* Pack chooser stays out of the way until the visitor has made cards
        or asked for more than the free 4 — no selling before the first win. */
     function refreshUpsell() {
       if (unlocked) {
@@ -274,9 +285,10 @@ if (typeof document !== 'undefined') {
     }
 
     function updateCountHint() {
-      var max = unlocked ? PAID_LIMIT : FREE_LIMIT;
+      var max = paidLimit();
+      els.cardCount.max = max;
       els.countHint.textContent = unlocked
-        ? 'Event Pack: up to ' + PAID_LIMIT + ' unique cards, no watermark.'
+        ? TIERS[currentTier()].label + ': up to ' + max + ' unique cards, no watermark.'
         : 'Free plan: up to ' + FREE_LIMIT + ' cards with a small watermark.';
       if (parseInt(els.cardCount.value, 10) > max) els.cardCount.value = max;
     }
@@ -316,7 +328,7 @@ if (typeof document !== 'undefined') {
 
     function generate() {
       var opts = readOpts();
-      var max = unlocked ? PAID_LIMIT : FREE_LIMIT;
+      var max = paidLimit();
       var count = parseInt(els.cardCount.value, 10);
       if (isNaN(count) || count < 1) count = 1;
       if (!unlocked && count > FREE_LIMIT) wantMore = true;
@@ -324,8 +336,8 @@ if (typeof document !== 'undefined') {
         count = max;
         els.cardCount.value = max;
         if (!unlocked) {
-          els.countHint.textContent = 'Free plan is capped at ' + FREE_LIMIT +
-            ' cards — the Event Pack unlocks up to ' + PAID_LIMIT + '.';
+          els.countHint.textContent = 'Free plan is capped at ' + max +
+            ' cards — the packs unlock up to 30, 100 or 300 cards.';
           els.countHint.classList.add('error');
           setTimeout(function () { els.countHint.classList.remove('error'); updateCountHint(); }, 4000);
         }
@@ -351,7 +363,7 @@ if (typeof document !== 'undefined') {
         els.previewStatus.textContent = 'Could only make ' + res.cards.length + ' unique cards';
       } else {
         els.previewStatus.textContent = res.cards.length + (res.cards.length === 1 ? ' card' : ' cards') +
-          (unlocked ? ' · Event Pack' : ' · free preview');
+          (unlocked ? ' · ' + TIERS[currentTier()].label : ' · free preview');
       }
       currentCards = res.cards;
       currentOpts = opts;
@@ -376,8 +388,7 @@ if (typeof document !== 'undefined') {
         }
         html += '</div></div>';
       }
-      // Caller sheet (paid perk; free tier gets it only when unlocked)
-      if (unlocked) {
+      if (currentTier() && TIERS[currentTier()].caller) {
         var list = buildCallerList(currentOpts);
         html += '<div class="print-page caller-sheet"><h2>Caller Sheet — draw list</h2>' +
           '<p>Read down the list in order, or cut along the lines and draw from a hat. ' +
@@ -457,8 +468,11 @@ if (typeof document !== 'undefined') {
 
     // Unlock UI state
     if (unlocked) {
+      var pack = TIERS[currentTier()];
       els.upsellBox.hidden = true;
       els.upsellTeaser.hidden = true;
+      els.unlockedNote.textContent = '✅ ' + pack.label + ' unlocked on this device — up to ' +
+        paidLimit() + ' cards, no watermark' + (pack.caller ? ', caller sheet included' : '') + '. Thank you!';
       els.unlockedNote.hidden = false;
     }
     updateCountHint();

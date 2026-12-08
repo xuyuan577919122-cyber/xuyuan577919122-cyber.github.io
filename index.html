@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bingo Card Generator — Free Printable Bingo Cards, Numbers or Your Own Words</title>
-<meta name="description" content="Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.">
+<meta name="description" content="Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. Three one-time packs ($2.90 / $4.90 / $9.90) unlock 30, 100 or 300 unique cards with no watermark — no subscription.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://bingocardpack.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bingo Card Pack">
 <meta property="og:title" content="Bingo Card Generator — Free Printable Bingo Cards, No Subscription">
-<meta property="og:description" content="Generate and print custom bingo cards in seconds. Up to 100 unique cards plus a caller sheet for one flat price. No monthly subscription.">
+<meta property="og:description" content="Generate and print custom bingo cards in seconds. Pick 30, 100 or 300 unique cards with no watermark. Event and Party include a caller sheet. No subscription.">
 <meta property="og:url" content="https://bingocardpack.com/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Bingo Card Generator — Free Printable Bingo Cards, No Subscription">
@@ -25,8 +25,8 @@
   "url": "https://bingocardpack.com/",
   "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
-  "offers": { "@type": "Offer", "price": "4.90", "priceCurrency": "USD" },
-  "description": "Generate custom printable bingo cards with numbers or your own words. One-time Event Pack, no subscription."
+  "offers": { "@type": "AggregateOffer", "lowPrice": "2.90", "highPrice": "9.90", "priceCurrency": "USD", "offerCount": 3 },
+  "description": "Generate custom printable bingo cards with numbers or your own words. Three one-time packs, no subscription."
 }
 </script>
 <script type="application/ld+json">
@@ -39,7 +39,7 @@
       "name": "What is Bingo Card Pack?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription."
+        "text": "Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. Three one-time packs unlock watermark-free printing: Starter ($2.90, 30 cards), Event ($4.90, 100 cards) and Party ($9.90, 300 cards). Event and Party include a caller sheet. No subscription."
       }
     },
     {
@@ -55,7 +55,7 @@
       "name": "Are the cards really all different?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The generator tracks every card in your set and rejects duplicates, so up to 100 players each get a unique card. The free preview works the same way for its 4 cards."
+        "text": "Yes. The generator tracks every card in your set and rejects duplicates, so up to 300 players each get a unique card with the Party Pack. The free preview works the same way for its 4 cards."
       }
     },
     {
@@ -87,15 +87,15 @@
       "name": "What if I need cards for a big event — a school, church or office party?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That's exactly who the Event Pack is for: up to 100 unique cards covers most classrooms, congregations, reunions and office parties. Print as many copies of the caller sheet as you need."
+        "text": "The Event Pack has up to 100 unique cards for classrooms, reunions and office parties. For larger crowds, the Party Pack has up to 300 unique cards. Both include a caller sheet you can print as many times as you need."
       }
     },
     {
       "@type": "Question",
-      "name": "How do I get the Event Pack after paying?",
+      "name": "How do I get my pack after paying?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. The unlock lives in the browser you paid with, so come back to this page in that same browser. If it still shows as locked, email xuyuan577919122@gmail.com and we'll fix it."
+        "text": "Checkout takes under a minute. You'll be returned to this page with your pack unlocked. The unlock lives in the browser you paid with, so come back to this page in that same browser. If it still shows as locked, email xuyuan577919122@gmail.com and we'll fix it."
       }
     },
     {
@@ -103,7 +103,7 @@
       "name": "Can I get a refund?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Event Pack is a one-time purchase and all sales are final. If a technical problem stops your unlock from working, email xuyuan577919122@gmail.com and we'll fix it."
+        "text": "The packs are one-time purchases and all sales are final. If a technical problem stops your unlock from working, email xuyuan577919122@gmail.com and we'll fix it — you won't be left with a pack you can't use."
       }
     }
   ]
@@ -194,20 +194,18 @@
         <fieldset>
           <legend>3 · How many cards?</legend>
           <label class="field">Cards to generate
-            <input type="number" id="cardCount" value="4" min="1" max="100">
+            <input type="number" id="cardCount" value="4" min="1" max="4">
           </label>
           <p class="hint" id="countHint">Free plan: up to 4 cards with a small watermark.</p>
-          <p class="hint" id="dupHint" hidden>Heads up: cards made in separate free batches aren't checked against each other, so duplicates can sneak into a big set. The Event Pack checks every card in the set against all the others.</p>
+          <p class="hint" id="dupHint" hidden>Heads up: cards made in separate free batches aren't checked against each other, so duplicates can sneak into a big set. Each pack checks every card in the set against all the others.</p>
         </fieldset>
 
         <button type="button" id="generateBtn" class="btn primary">Generate cards</button>
         <button type="button" id="printBtn" class="btn">🖨️ Print / Save as PDF</button>
 
-        <p class="upsell-teaser" id="upsellTeaser">Need more than 4 cards? <a href="#pack">See the Event Pack</a> — up to 100 unique cards, no watermark, caller sheet included.</p>
+        <p class="upsell-teaser" id="upsellTeaser">Need more than 4 cards? <a href="#pack">See the packs</a> — 30, 100 or 300 unique cards, no watermark, from $2.90 once.</p>
 
-        <div class="unlocked-note" id="unlockedNote" hidden>
-          ✅ Event Pack unlocked on this device — up to 100 cards, no watermark, caller sheet included. Thank you!
-        </div>
+        <div class="unlocked-note" id="unlockedNote" hidden></div>
       </form>
 
       <!-- Preview -->
@@ -227,15 +225,34 @@
     </div>
 
     <div class="upsell" id="upsellBox" hidden>
-      <h3>Need the full set? Get the Event Pack — $4.90 once</h3>
-      <ul>
-        <li>Up to <strong>100 unique cards</strong> (no duplicates)</li>
-        <li><strong>No watermark</strong>, print-ready layout</li>
-        <li><strong>Caller sheet</strong> included — every number/word in random draw order</li>
-        <li>Letter &amp; A4 layouts, multiple cards per page</li>
-      </ul>
-      <a class="btn buy" id="buyBtn" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Get the Event Pack — $4.90 one-time</a>
-      <p class="fineprint">One-time purchase — all sales are final. Secure checkout by card through Creem — you'll be sent straight back to this page and the full set unlocks on this device right away. No account, no subscription, no auto-renew.</p>
+      <h3>Your cards are ready — print the full set, clean.</h3>
+      <p>You just made this set. Unlock it with no watermark and print-ready pages — pick the size that fits your event.</p>
+      <div class="tier-grid">
+        <div class="tier-card">
+          <h4>Starter Pack</h4>
+          <p class="tier-price">$2.90</p>
+          <ul><li>30 unique cards</li><li>No watermark</li></ul>
+          <p class="per-card">9.7¢ per card</p>
+          <a class="btn buy" href="https://www.creem.io/payment/prod_49HzpJhLfmNJ5afCkCMfWl">Get Starter — $2.90 one-time</a>
+        </div>
+        <div class="tier-card featured">
+          <span class="tier-badge">Most popular</span>
+          <h4>Event Pack</h4>
+          <p class="tier-price">$4.90</p>
+          <ul><li>100 unique cards</li><li>No watermark</li><li>Caller sheet included</li></ul>
+          <p class="per-card">4.9¢ per card</p>
+          <a class="btn buy" id="buyBtn" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Get the Event Pack — $4.90 one-time</a>
+        </div>
+        <div class="tier-card">
+          <span class="tier-badge">Best value per card</span>
+          <h4>Party Pack</h4>
+          <p class="tier-price">$9.90</p>
+          <ul><li>300 unique cards</li><li>No watermark</li><li>Caller sheet included</li></ul>
+          <p class="per-card">3.3¢ per card</p>
+          <a class="btn buy" href="https://www.creem.io/payment/prod_11jmFJAVWWqKBPGXLDQ1R5">Get the Party Pack — $9.90 one-time</a>
+        </div>
+      </div>
+      <p class="fineprint">One-time purchase — all sales are final. Secure checkout by card through Creem — you'll be sent straight back to this page and the pack you pick unlocks on this device right away. No account, no subscription, no auto-renew.</p>
       <p class="fineprint">Paid but not unlocked? Reopen this page in the same browser you paid with — or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
     </div>
 
@@ -259,9 +276,9 @@
   </section>
 
   <section class="wrap section" id="pack">
-    <h2>What's in the Event Pack</h2>
+    <h2>What's in the packs</h2>
     <div class="pack-grid">
-      <div class="pack-item"><h3>Up to 100 unique cards</h3><p>Every card is checked against the rest of the set — no two players ever get the same card.</p></div>
+      <div class="pack-item"><h3>30, 100 or 300 unique cards</h3><p>Choose up to 30 cards with Starter, 100 with Event or 300 with Party. Every card is checked against the rest of the set — no two players ever get the same card.</p></div>
       <div class="pack-item"><h3>Caller sheet</h3><p>The host's cheat sheet: every number or word in your game, shuffled into the order to call them. Print one page, read down the list as you run the game — no bingo cage, no app, no losing track of what's been called.</p></div>
       <div class="pack-item"><h3>Print-ready layouts</h3><p>Clean, watermark-free pages sized for US Letter and A4, with 1, 2 or 4 cards per page to save paper and ink.</p></div>
       <div class="pack-item"><h3>Your words, your game</h3><p>Classroom vocabulary, baby shower terms, holiday themes, training keywords — if you can type it, you can bingo it.</p></div>
@@ -291,16 +308,20 @@
         <tr><th></th><th>Bingo Card Pack</th><th>Typical subscription sites</th></tr>
       </thead>
       <tbody>
-        <tr><th>Price</th><td><strong>$4.90 once</strong></td><td>$19.95 / month after a "trial"</td></tr>
-        <tr><th>Cost of one event</th><td>$4.90 total</td><td>$19.95+ (and whatever you forget to cancel)</td></tr>
+        <tr><th>Price</th><td><strong>$2.90 / $4.90 / $9.90 once — pick your pack size</strong></td><td>$19.95 / month after a "trial"</td></tr>
+        <tr><th>Cost of one event</th><td>From $2.90 total</td><td>$19.95+ (and whatever you forget to cancel)</td></tr>
         <tr><th>Auto-renew</th><td>Never</td><td>Yes, until you cancel</td></tr>
         <tr><th>Account required</th><td>No</td><td>Usually yes</td></tr>
-        <tr><th>Cards included</th><td>Up to 100 unique cards + caller sheet</td><td>Varies, often watermarked on free tiers</td></tr>
+        <tr><th>Cards included</th><td>30, 100 or 300 unique cards by pack + caller sheet on Event &amp; Party</td><td>Varies, often watermarked on free tiers</td></tr>
       </tbody>
     </table>
     </div>
-    <p><a class="btn buy" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Get the Event Pack — $4.90 one-time</a></p>
-    <p class="fineprint">One-time purchase — all sales are final. Secure checkout by card through Creem; after paying you'll be sent straight back here and the full set unlocks on this device right away.</p>
+    <div class="tier-grid">
+      <a class="btn buy" href="https://www.creem.io/payment/prod_49HzpJhLfmNJ5afCkCMfWl">Starter $2.90</a>
+      <a class="btn buy" href="https://www.creem.io/payment/prod_5P52dqcUYDw1o1tQRsGt3h">Event $4.90</a>
+      <a class="btn buy" href="https://www.creem.io/payment/prod_11jmFJAVWWqKBPGXLDQ1R5">Party $9.90</a>
+    </div>
+    <p class="fineprint">One-time purchase — all sales are final. Secure checkout by card through Creem; after paying you'll be sent straight back here and the pack you pick unlocks on this device right away.</p>
     <p class="fineprint">Paid but not unlocked? Reopen this page in the same browser you paid with — or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
     <p class="fineprint">Launched on <a href="https://www.producthunt.com" rel="noopener">Product Hunt</a> — that's where some of our first visitors found us.</p>
   </section>
@@ -322,11 +343,11 @@
   <section class="wrap section" id="faq">
     <h2>Frequently asked questions</h2>
     <details><summary>What is Bingo Card Pack?</summary>
-      <p>Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. The $4.90 Event Pack gives you 100 unique cards, a watermark-free print PDF, and a caller's sheet — one-time payment, no subscription.</p></details>
+      <p>Bingo Card Pack is a free online bingo card generator that makes printable 3×, 4× and 5× cards from numbers or your own word list. Three one-time packs unlock watermark-free printing: Starter ($2.90, 30 cards), Event ($4.90, 100 cards) and Party ($9.90, 300 cards). Event and Party include a caller sheet. No subscription.</p></details>
     <details><summary>Can I print the cards at home?</summary>
       <p>Yes — that's what it's designed for. Use the Print button and any home printer. The layouts work on US Letter and A4 paper, and you can fit 1, 2 or 4 cards per page. Your browser's print dialog also lets you "Save as PDF".</p></details>
     <details><summary>Are the cards really all different?</summary>
-      <p>Yes. The generator tracks every card in your set and rejects duplicates, so up to 100 players each get a unique card. The free preview works the same way for its 4 cards.</p></details>
+      <p>Yes. The generator tracks every card in your set and rejects duplicates, so up to 300 players each get a unique card with the Party Pack. The free preview works the same way for its 4 cards.</p></details>
     <details><summary>What is a caller sheet?</summary>
       <p>It's the host's draw list: every number (or word) in your game, shuffled into a random order. Print it and read down the list, or cut it into slips and draw from a hat — old school works too.</p></details>
     <details><summary>Can I use my own words?</summary>
@@ -334,13 +355,13 @@
     <details><summary>Do I need an account or to install anything?</summary>
       <p>No account, no install, no app. Everything runs in your browser. Your word lists never leave your device.</p></details>
     <details><summary>What if I need cards for a big event — a school, church or office party?</summary>
-      <p>That's exactly who the Event Pack is for: up to 100 unique cards covers most classrooms, congregations, reunions and office parties. Print as many copies of the caller sheet as you need.</p></details>
-    <details><summary>How do I get the Event Pack after paying?</summary>
-      <p>Checkout takes under a minute. You'll be returned to this page with the full set unlocked — 100 cards, no watermark, caller sheet included. The unlock lives in the browser you paid with, so come back to this page in that same browser.</p></details>
-    <details><summary>What if I paid but the Event Pack didn't unlock?</summary>
+      <p>The Event Pack has up to 100 unique cards for classrooms, reunions and office parties. For larger crowds, the Party Pack has up to 300 unique cards. Both include a caller sheet you can print as many times as you need.</p></details>
+    <details><summary>How do I get my pack after paying?</summary>
+      <p>Checkout takes under a minute. You'll be returned to this page with your pack unlocked. The unlock lives in the browser you paid with, so come back to this page in that same browser. If it still shows as locked, email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p></details>
+    <details><summary>What if I paid but my pack didn't unlock?</summary>
       <p>First, reopen this page in the same browser you used to pay — the unlock is stored there. Still locked? Email us at <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> with the email you paid with and we'll fix it.</p></details>
     <details><summary>Can I get a refund?</summary>
-      <p>The Event Pack is a one-time purchase and all sales are final. If a technical problem stops your unlock from working, email us and we'll fix it — you won't be left with a pack you can't use.</p></details>
+      <p>The packs are one-time purchases and all sales are final. If a technical problem stops your unlock from working, email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it — you won't be left with a pack you can't use.</p></details>
   </section>
 </main>
 
@@ -357,7 +378,7 @@
     </div>
     <div class="legal" id="terms">
       <h3>Terms (short version)</h3>
-      <p>The free preview is free for personal use. The Event Pack is a one-time purchase that unlocks up to 100 unique cards, watermark-free printing and the caller sheet for your own events and classes. Please don't resell generated card sets as a competing product. One-time purchase — all sales are final, and we don't offer refunds. The unlock is stored in the browser you paid with; if a technical problem stops your unlock from working, reopen this page in that same browser, or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
+      <p>The free preview is free for personal use. The packs are one-time purchases that unlock 30, 100 or 300 unique cards depending on the pack, with watermark-free printing; the caller sheet is included with the Event and Party packs. Please don't resell generated card sets as a competing product. One-time purchase — all sales are final, and we don't offer refunds. The unlock is stored in the browser you paid with; if a technical problem stops your unlock from working, reopen this page in that same browser, or email <a href="mailto:xuyuan577919122@gmail.com">xuyuan577919122@gmail.com</a> and we'll fix it.</p>
     </div>
   </div>
 </footer>
