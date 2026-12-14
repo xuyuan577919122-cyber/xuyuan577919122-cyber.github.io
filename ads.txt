@@ -1,0 +1,2 @@
+# AdSense: replace with real publisher ID after account approval
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
